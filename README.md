@@ -65,9 +65,9 @@ Primeiro, precisamos obter as chaves necessárias no painel da Woovi.
 #### Parte 2: Instalação do Módulo no WHMCS
 
 1. **Faça o Upload dos Arquivos:**
-   * Envie o arquivo `woovipix.php` para o diretório `/modules/gateways/`.
-   * Crie a pasta `callback` dentro de `/modules/gateways/`.
-   * Envie o segundo arquivo `woovipix.php` (do callback) para a pasta `/modules/gateways/callback/`.
+   * Baixe o arquivo whmcs-woovi-gateway.zip para algum lugar em seu computador`.
+   * Descompacte a pasta`.
+   * Envie a pasta modules descompactada para dentro do public_html ou www`.
 
 #### Parte 3: Configuração no Painel do WHMCS
 
@@ -86,11 +86,11 @@ Pronto! 🎉 O gateway está configurado.
 
 ### 🧠 Aprendizados do Desenvolvimento
 
-Durante a criação deste módulo, enfrentamos alguns desafios que serviram como grandes aprendizados:
+Durante a criação deste módulo, enfrentei alguns desafios que serviram como grandes aprendizados:
 
 * **Dois Métodos de Segurança de Webhook:** A descoberta mais crucial foi que a Woovi oferece dois sistemas de validação distintos. A falha inicial foi tentar usar o método de assinatura de API (`Client Secret`) em um webhook que exigia o método de validação **HMAC** (`HMAC Secret Key`). Alinhar o código ao método correto resolveu os erros `401 Unauthorized`.
 
-* **Prevenção de Cobranças Duplicadas:** Implementamos a lógica de **"buscar antes de criar"**. O módulo primeiro verifica via `GET` se uma cobrança já existe antes de tentar criar uma nova via `POST`, evitando erros de duplicidade.
+* **Prevenção de Cobranças Duplicadas:** Implementei a lógica de **"buscar antes de criar"**. O módulo primeiro verifica via `GET` se uma cobrança já existe antes de tentar criar uma nova via `POST`, evitando erros de duplicidade.
 
 * **Carregamento de Funções do WHMCS:** Um erro `500 Internal Server Error` no callback revelou a necessidade de incluir manualmente `require_once 'includes/gatewayfunctions.php';` para que scripts externos tivessem acesso às funções de gateway.
 
